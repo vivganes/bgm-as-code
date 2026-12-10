@@ -3,6 +3,8 @@ import json
 import subprocess
 from pathlib import Path
 
+from .config import title_font
+
 
 def run(cmd):
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *map(str, cmd)], check=True)
@@ -36,7 +38,7 @@ def video_with_mix(video_src, mix_wav, dst, total, v):
     if v.get("title_text"):
         (a0, a1), (b0, b1) = v["title_in"], v["title_out"]
         alpha = f"if(lt(t,{a0}),0,if(lt(t,{a1}),(t-{a0})/{a1 - a0:.2f},if(lt(t,{b0}),1,if(lt(t,{b1}),({b1}-t)/{b1 - b0:.2f},0))))"
-        font = v.get("font", "C:/Windows/Fonts/georgiai.ttf").replace(":", "\\:")
+        font = title_font(v.get("font")).replace("\\", "/").replace(":", "\\:")
         vf += (f",drawtext=fontfile='{font}':text='{v['title_text']}':fontsize={v.get('fontsize', 84)}:"
                f"fontcolor={v.get('fontcolor', '0xF3EEE6')}:x=(w-text_w)/2:y=(h-text_h)/2:alpha='{alpha}'")
     run(["-i", video_src, "-i", mix_wav, "-map", "0:v:0", "-map", "1:a:0", "-vf", vf, "-c:v", "libx264", "-preset", "veryfast",

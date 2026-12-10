@@ -23,6 +23,6 @@ fade_dur = 0.9
 title_text = ""              # e.g. "kurumba": fades in on black, then out to a blank screen
 title_in = [59.9, 61.0]      # [starts appearing, fully visible]
 title_out = [62.5, 63.7]     # [starts fading, gone]
-font = "C:/Windows/Fonts/georgiai.ttf"
+# font = "C:/Windows/Fonts/georgiai.ttf"  # optional; default: Georgia Italic on Windows, a serif italic elsewhere
 fontsize = 84
 fontcolor = "0xF3EEE6"

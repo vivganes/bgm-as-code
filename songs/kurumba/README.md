@@ -56,7 +56,8 @@ python -m bgm inspect kurumba v3     # output/v3/render_check_v3.png
   natural has to be judged by ear.
 - General MIDI soundfont instruments are a proof-of-concept quality ceiling, not a professional sample
   library. The sitar (and the flute in v1/v2) are stand-ins for real instruments.
-- The title text uses Windows' Georgia Italic font (`C:/Windows/Fonts/georgiai.ttf`); it is not bundled.
+- The title text uses Windows' Georgia Italic font (`C:/Windows/Fonts/georgiai.ttf`); it is not bundled. On Linux
+  the render falls back to a similar serif italic (e.g. Liberation Serif Italic), so the title looks slightly different.
 - Tonic A is likely but not certain (E is the closest alternative). No raga is claimed.
 - No beat was detectable, so there is no percussion in v1.
 - The first pass built pad crossfades that caused dropouts (same-pitch MIDI overlap). This is fixed by

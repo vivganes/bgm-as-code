@@ -42,13 +42,29 @@ instructions.md            the original project brief
 ```
 
 ## Setup
+Uses Python 3.12 (3.11+ for `tomllib`; the pinned packages were tested on 3.12). [uv](https://docs.astral.sh/uv/)
+fetches that Python for you if the system has a different one.
+
+**Windows**
 ```bash
 uv venv --python 3.12 .venv              # or: python -m venv .venv
 uv pip install --python .venv/Scripts/python.exe -r requirements.txt
-.venv/Scripts/python.exe -m bgm setup    # FluidSynth (Windows) + GeneralUser GS soundfont into tools/
+.venv/Scripts/python.exe -m bgm setup    # FluidSynth + GeneralUser GS soundfont into tools/
 ```
-FFmpeg must be on PATH. On macOS/Linux install FluidSynth with your package manager, and use
-`.venv/bin/python`. You can also point to your own tools with `BGM_FLUIDSYNTH` and `BGM_SOUNDFONT`.
+FFmpeg must be on PATH.
+
+**Linux (Ubuntu/Debian)**
+```bash
+sudo apt install ffmpeg fluidsynth fontconfig fonts-liberation
+curl -LsSf https://astral.sh/uv/install.sh | sh      # if uv is not installed yet
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -r requirements.txt
+source .venv/bin/activate                            # then `python` below is the venv's
+python -m bgm setup                                  # GeneralUser GS soundfont into tools/, checks the tools
+```
+On macOS use `brew install fluid-synth ffmpeg` instead of apt. Everywhere, you can point to your own tools with
+`BGM_FLUIDSYNTH` and `BGM_SOUNDFONT`. The video title font defaults to Georgia Italic on Windows and to a serif
+italic found by fontconfig elsewhere. Set `font` in `song.toml` `[video]` to choose a specific file.
 
 ## A new song
 ```bash
@@ -89,3 +105,6 @@ All times are seconds on the original recording's timeline (t = 0 is the start o
   decisions are yours.
 - Arrangements are deliberately hand-written per song. The package automates analysis, rendering and
   mixing, not taste.
+
+## License
+The code is under the [MIT License](LICENSE). The GeneralUser GS soundfont and FluidSynth keep their own licenses (see above).

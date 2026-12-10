@@ -1,6 +1,7 @@
 """Command line:
 
-    python -m bgm setup                              download FluidSynth (Windows) + GeneralUser GS into tools/
+    python -m bgm setup                              download FluidSynth (Windows) + GeneralUser GS into tools/;
+                                                     on Linux/macOS, report missing system packages
     python -m bgm new <slug> <recording> [--tonic A] copy a recording into songs/<slug>/, analyze it, write a starter v1
     python -m bgm analyze <song> [--tonic A]         (re)run pitch / phrase / tonic analysis
     python -m bgm render <song> [version] [--no-video]
@@ -35,10 +36,15 @@ def cmd_setup(args):
             urllib.request.urlretrieve(FLUIDSYNTH_ZIP, z)
             zipfile.ZipFile(z).extractall(TOOLS / "fluidsynth")
             z.unlink()
-    elif not shutil.which("fluidsynth"):
-        print("install FluidSynth with your package manager (e.g. `brew install fluid-synth`, `apt install fluidsynth`)")
-    if not shutil.which("ffmpeg"):
-        print("FFmpeg is required on PATH")
+    missing = [t for t in ("fluidsynth", "ffmpeg", "ffprobe") if not shutil.which(t)]
+    if sys.platform != "win32" and not shutil.which("fc-match"):
+        missing.append("fc-match")
+    if missing:
+        print("missing on PATH:", ", ".join(missing))
+        if sys.platform == "darwin":
+            print("  install: brew install fluid-synth ffmpeg")
+        elif sys.platform != "win32":
+            print("  install (Ubuntu/Debian): sudo apt install fluidsynth ffmpeg fontconfig fonts-liberation")
     print("tools ready in", TOOLS)
 
 
