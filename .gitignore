@@ -1,0 +1,32 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# External tools and sample libraries: re-created by `python -m bgm setup`
+tools/
+
+# Recordings and renders: large, and they contain your voice and face. Not committed by default.
+songs/*/input/
+songs/*/output/
+songs/*/arrangement/*/build/
+*.wav
+*.mp3
+*.mp4
+*.m4a
+*.mov
+*.aac
+*.flac
+*.ogg
+*.sf2
+*.sf3
+
+# Claude Code conversation exports and local settings
+/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*.txt
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

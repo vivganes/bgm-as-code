@@ -1,0 +1,16 @@
+P 1  1.79- 5.45 Sa=A-31.0c (raw -45) first    S-25 last   S-45. range S-45...S+10  S:0.62s P:0.41s n:0.41s m:0.32s G:0.16s
+P 2  5.94- 8.80 Sa=A-27.8c (raw -14) first   g+17. last   G+42. range g+5...S+27  S:0.51s n:0.43s N:0.20s g:0.19s G:0.09s
+P 3  9.18-11.08 Sa=A-30.3c (raw -17) first    G-5. last   R+49. range r+25...G+9.  G:1.12s g:0.19s R:0.09s r:0.06s
+P 4 11.77-16.12 Sa=A-37.3c (raw -65) first     S+9 last   g-24. range S+41...S+22  n:0.47s S:0.39s G:0.36s P:0.27s m:0.23s
+P 5 16.47-20.12 Sa=A-39.2c (raw -22) first     S-7 last   G-12. range g+29...S+33  S:0.49s G:0.48s n:0.40s M:0.14s P:0.14s
+P 6 20.68-25.16 Sa=A-40.9c (raw -51) first   n-45. last   n-27. range D+40...g-20  R:0.92s n:0.86s S:0.62s g:0.19s D:0.15s
+P 7 25.59-30.22 Sa=A-38.7c (raw -38) first   P+20. last   n-17. range P+30...g+39  n:0.92s R:0.74s S:0.66s g:0.16s P:0.09s
+P 8 30.59-36.87 Sa=A-28.0c (raw -29) first     g+7 last   R-28. range R-43...g-8  R:1.11s S:0.66s n:0.32s G:0.31s P:0.29s
+P 9 38.36-40.88 Sa=A-18.5c (raw -16) first     S+8 last   n+23. range M+23...S+28  S:0.65s n:0.51s M:0.13s P:0.06s
+P10 41.25-43.15 Sa=A-15.3c (raw -25) first    P+9. last   m-11. range m-31...P+24.  P:0.63s M:0.18s m:0.14s
+P11 43.52-46.00 Sa=A-10.5c (raw -5) first   N+25. last   n+35. range P-40...S+50  n:0.75s S:0.54s P:0.21s N:0.10s
+P12 46.34-48.38 Sa=A -2.3c (raw None) first    M-8. last   P+17. range G-29...d-33.  P:0.29s G:0.26s m:0.13s
+P13 48.71-51.11 Sa=A +8.3c (raw -10) first     S-9 last   n-49. range P-29...S+16  S:0.66s n:0.46s P:0.25s D:0.10s N:0.06s
+P14 51.52-53.38 Sa=A+18.2c (raw 22) first   M-31. last   G+16. range G+16...P+31.  P:0.58s G:0.16s M:0.14s m:0.09s
+P15 53.73-56.12 Sa=A+25.7c (raw 41) first     S-7 last   n+23. range P+8...S+19  S:0.64s n:0.59s P:0.28s N:0.14s
+P16 56.48-59.47 Sa=A+31.8c (raw 36) first   d-38. last   P+17. range G-4...d-38.  P:1.23s m:0.36s G:0.19s d:0.15s

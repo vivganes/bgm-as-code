@@ -1,0 +1,50 @@
+# Arrangement plan: prototype v1 ("intimate")
+
+Based on `analysis/notes.md`. The prototype covers the **whole 59.5 s recording** (the brief says to use the
+whole take when it is shorter than ~60 s), plus a ~5 s instrumental tail.
+
+## Tonal centre and tuning
+- **Sa = A** (likely, not certain; see analysis). Drone: **Sa + Pa (A + E)**. That drone also suits the
+  alternative reading (Sa = E, which would make the drone Sa + Ma), so it is a low-risk choice.
+- The singer's pitch **rises ~60 cents** over the take (Sa ≈ A −30/−40 c early, ≈ A +25/+30 c at the end).
+  Every backing layer follows a smooth **tuning curve** fitted per phrase (MIDI pitch bend for the
+  FluidSynth layers, direct frequency for the synthesized tanpura). The vocal is **not** retuned.
+- Melodic material available to the backing: S R G (m) P n. Dha is avoided, and so is Ma on sustained notes.
+
+## Instruments (4 layers + vocal)
+| Layer | Source | Role | Register |
+|---|---|---|---|
+| Tanpura | Python additive synthesis (moving "jawari" formant), strings P. S S S. | continuous grounding, free 4-pluck cycle ~3.6 s, not tied to a beat | A1–E2–A2 |
+| Slow strings pad | GeneralUser GS #49 | open fifths / sparse chords, swelling with the emotional arc | low root + notes above the voice (E4–E5); middle left free |
+| Piano (first half) → nylon guitar (second half) | GeneralUser GS #0 / #24 | piano: low root at phrase starts, soft rolled chord when the voice lands on Ga, single high "answer" notes in gaps. Guitar: one soft strum at each phrase start + one at the landing / mid-phrase | piano A1–E5, guitar A2–E4 |
+| Flute (bansuri-like) | GeneralUser GS #73, with pitch-bend scoops (meend) | **only** in the one real rest (36.9–38.3 s) and the closing tail | A4–E5 |
+
+No percussion in v1. The timing analysis found **no reliable beat**, only phrase-level regularity, so drums
+would either force a grid on the voice or sound random. A phrase-anchored hand-drum is an option for v2.
+
+## Timing: the backing follows the voice
+All events are placed relative to **measured phrase starts and "landing" times** (when the voice settles
+on its final note), not to a metronome. In the second half the guitar strums sit at each phrase start and
+at the landing (question phrases) or midpoint (answer phrases), so they stretch with every phrase. Small
+human offsets (±10 ms, ±4 velocity) come from a fixed random seed, so they are reproducible.
+
+## Harmony and emotional arc (A = Sa)
+| Time | Phrases | Voice | Backing |
+|---|---|---|---|
+| 0–1.8 | intro | – | tanpura alone, pad A5 fades in (gives Sa before the voice enters) |
+| 1.8–20 | P1–P5 | descents from Sa' to Ga/Sa | pad **A5 / A** (adds C# only where the voice lands on Ga); piano low A at phrase starts, rolled A–E–C# on Ga landings, one soft high note in some gaps |
+| 20.7–25 | P6 | climbs to Re', circles n | pad + piano move to **G** (komal Ni as root, the "♭VII" colour), strings swell |
+| 25.6–30 | P7 | peak (Ga'), circles n R | **Em** (no D, to avoid clashing with the C#4 peak), strongest strings |
+| 30.6–37 | P8 | long descent, hangs on low Re | back to **A5**, then **E5 (Pa pedal)** under the hanging Re |
+| 36.9–38.3 | rest | – | strings dip; **flute answer R G R S** resolving into the voice's next Sa |
+| 38.4–59.5 | P9–P16 | question (S n → ends n) / answer (P G m → ends P/G) pairs | guitar enters; question: A5 → **G** at the landing; answer: A5 or A; strings slowly open up over P13–P16 |
+| 59.5–64.5 | tail | – | final A strum, flute closing phrase P G R S, pad and tanpura fade |
+
+Deliberate silence: piano and guitar never play under held notes in the middle register. There are no
+continuous arpeggios and no countermelody while the voice sings.
+
+## Mix
+Vocal untouched except an optional 75 Hz high-pass. Shared synthetic stereo reverb (~2 s) on all layers,
+light on the vocal. Backing sits well below the vocal: level targets relative to the vocal's loudness are
+tanpura −17 LU, pad −14 LU, piano/guitar −11 LU, flute −9 LU. Gentle 2.5 kHz dip on the backing bus.
+Master to about −16 LUFS, true peak ≤ −1 dBTP, by gain only (no limiter).

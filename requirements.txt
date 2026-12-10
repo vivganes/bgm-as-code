@@ -1,0 +1,8 @@
+# Python 3.12 (python 3.11+ for tomllib). Versions used for the kurumba renders:
+numpy==2.5.5
+scipy==1.18.1
+librosa==1.0.1
+soundfile==0.14.0
+matplotlib==3.11.2
+pretty_midi==0.2.11.post0
+pyloudnorm==0.2.0

@@ -1,0 +1,28 @@
+slug = "{slug}"
+title = "{title}"
+source = "{source}"          # original recording (never modified)
+tonic = "{tonic}"            # Sa pitch class. Check it: `python -m bgm analyze` prints the candidates
+current_version = "v1"
+seed = 20261210              # fixed seed: human timing/velocity variation is reproducible
+tail_s = 5.0                 # instrumental tail after the voice ends
+# total_s = 64.5             # optional: exact output length instead of vocal length + tail_s
+vocal_highpass_hz = 75       # only "cleanup" applied to the vocal (0 = none)
+vocal_send = 0.11            # vocal reverb send
+output_prefix = "prototype"
+
+[master]
+lufs = -16.0                 # integrated loudness of the mix (gain only, no limiter)
+true_peak_db = -1.0
+
+[video]                      # only used when the source has a picture
+enabled = true
+video_end = {video_end}      # length of the source picture (s); the last frame is held after it
+# fade_in_dur = 1.2          # fade in from black; default: ends ~0.3 s before the voice enters (max 1.2 s); 0 = off
+# fade_start = 59.1          # fade to black; default: vocal end - 0.4 s
+fade_dur = 0.9
+title_text = ""              # e.g. "kurumba": fades in on black, then out to a blank screen
+title_in = [59.9, 61.0]      # [starts appearing, fully visible]
+title_out = [62.5, 63.7]     # [starts fading, gone]
+font = "C:/Windows/Fonts/georgiai.ttf"
+fontsize = 84
+fontcolor = "0xF3EEE6"

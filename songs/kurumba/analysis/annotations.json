@@ -1,0 +1,443 @@
+{
+ "duration": 59.52,
+ "tuning_offset_cents": -39.70870319785109,
+ "pc_weights": {
+  "C": 0.03156640857653365,
+  "C#": 0.10244192972007148,
+  "D": 0.04586063132817153,
+  "D#": 0.04466944609886837,
+  "E": 0.1209053007742704,
+  "F": 0.07980941036331149,
+  "F#": 0.004764740917212627,
+  "G": 0.17510422870756404,
+  "G#": 0.05955926146515783,
+  "A": 0.2120309708159619,
+  "A#": 0.039309112567004166,
+  "B": 0.08397855866587255
+ },
+ "held_weights": {
+  "C": 0.0,
+  "C#": 0.15029401591144934,
+  "D": 0.025942580421999307,
+  "D#": 0.03113109650639917,
+  "E": 0.12763749567623658,
+  "F": 0.10342442061570392,
+  "F#": 0.0,
+  "G": 0.21082670356278105,
+  "G#": 0.0,
+  "A": 0.20044967139398137,
+  "A#": 0.044967139398132135,
+  "B": 0.1053268765133172
+ },
+ "notes": [
+  {
+   "start": 2.055,
+   "end": 2.255,
+   "dur": 0.2,
+   "midi": 56.74,
+   "note": "A3",
+   "vib_std_c": 4.5,
+   "rms_db": -9.6
+  },
+  {
+   "start": 3.442,
+   "end": 3.572,
+   "dur": 0.13,
+   "midi": 51.79,
+   "note": "E3",
+   "vib_std_c": 3.7,
+   "rms_db": -11.6
+  },
+  {
+   "start": 6.705,
+   "end": 6.964,
+   "dur": 0.259,
+   "midi": 56.87,
+   "note": "A3",
+   "vib_std_c": 7.1,
+   "rms_db": -10.2
+  },
+  {
+   "start": 9.349,
+   "end": 9.488,
+   "dur": 0.14,
+   "midi": 48.64,
+   "note": "C#3",
+   "vib_std_c": 3.1,
+   "rms_db": -16.8
+  },
+  {
+   "start": 9.738,
+   "end": 10.207,
+   "dur": 0.469,
+   "midi": 48.64,
+   "note": "C#3",
+   "vib_std_c": 5.6,
+   "rms_db": -14.4
+  },
+  {
+   "start": 12.412,
+   "end": 12.611,
+   "dur": 0.2,
+   "midi": 54.37,
+   "note": "G3",
+   "vib_std_c": 6.4,
+   "rms_db": -10.1
+  },
+  {
+   "start": 13.629,
+   "end": 13.779,
+   "dur": 0.15,
+   "midi": 49.29,
+   "note": "D3",
+   "vib_std_c": 2.2,
+   "rms_db": -13.1
+  },
+  {
+   "start": 14.717,
+   "end": 14.846,
+   "dur": 0.13,
+   "midi": 48.99,
+   "note": "C#3",
+   "vib_std_c": 3.3,
+   "rms_db": -15.7
+  },
+  {
+   "start": 16.792,
+   "end": 16.932,
+   "dur": 0.14,
+   "midi": 56.89,
+   "note": "A3",
+   "vib_std_c": 4.2,
+   "rms_db": -8.6
+  },
+  {
+   "start": 17.321,
+   "end": 17.47,
+   "dur": 0.15,
+   "midi": 54.84,
+   "note": "G3",
+   "vib_std_c": 6.5,
+   "rms_db": -11.2
+  },
+  {
+   "start": 19.855,
+   "end": 19.985,
+   "dur": 0.13,
+   "midi": 48.54,
+   "note": "C#3",
+   "vib_std_c": 4.2,
+   "rms_db": -14.5
+  },
+  {
+   "start": 22.359,
+   "end": 22.698,
+   "dur": 0.339,
+   "midi": 58.54,
+   "note": "B3",
+   "vib_std_c": 2.7,
+   "rms_db": -14.1
+  },
+  {
+   "start": 24.704,
+   "end": 24.873,
+   "dur": 0.17,
+   "midi": 54.34,
+   "note": "G3",
+   "vib_std_c": 4.8,
+   "rms_db": -9.6
+  },
+  {
+   "start": 27.068,
+   "end": 27.228,
+   "dur": 0.16,
+   "midi": 54.29,
+   "note": "G3",
+   "vib_std_c": 3.5,
+   "rms_db": -10.5
+  },
+  {
+   "start": 27.627,
+   "end": 27.767,
+   "dur": 0.14,
+   "midi": 59.09,
+   "note": "B3",
+   "vib_std_c": 7.7,
+   "rms_db": -10.9
+  },
+  {
+   "start": 29.214,
+   "end": 29.343,
+   "dur": 0.13,
+   "midi": 56.44,
+   "note": "A3",
+   "vib_std_c": 4.6,
+   "rms_db": -13.9
+  },
+  {
+   "start": 31.239,
+   "end": 31.369,
+   "dur": 0.13,
+   "midi": 57.14,
+   "note": "A#3",
+   "vib_std_c": 2.1,
+   "rms_db": -10.9
+  },
+  {
+   "start": 32.825,
+   "end": 32.955,
+   "dur": 0.13,
+   "midi": 54.29,
+   "note": "G3",
+   "vib_std_c": 5.6,
+   "rms_db": -11.5
+  },
+  {
+   "start": 35.759,
+   "end": 35.888,
+   "dur": 0.13,
+   "midi": 46.69,
+   "note": "B2",
+   "vib_std_c": 0.0,
+   "rms_db": -20.2
+  },
+  {
+   "start": 38.692,
+   "end": 38.842,
+   "dur": 0.15,
+   "midi": 57.09,
+   "note": "A3",
+   "vib_std_c": 2.4,
+   "rms_db": -8.7
+  },
+  {
+   "start": 39.191,
+   "end": 39.331,
+   "dur": 0.14,
+   "midi": 56.74,
+   "note": "A3",
+   "vib_std_c": 4.0,
+   "rms_db": -10.1
+  },
+  {
+   "start": 40.378,
+   "end": 40.558,
+   "dur": 0.18,
+   "midi": 55.09,
+   "note": "G3",
+   "vib_std_c": 3.4,
+   "rms_db": -14.8
+  },
+  {
+   "start": 41.925,
+   "end": 42.154,
+   "dur": 0.229,
+   "midi": 51.84,
+   "note": "E3",
+   "vib_std_c": 9.5,
+   "rms_db": -11.6
+  },
+  {
+   "start": 44.778,
+   "end": 44.918,
+   "dur": 0.14,
+   "midi": 51.57,
+   "note": "E3",
+   "vib_std_c": 6.5,
+   "rms_db": -16.3
+  },
+  {
+   "start": 45.437,
+   "end": 45.666,
+   "dur": 0.229,
+   "midi": 55.09,
+   "note": "G3",
+   "vib_std_c": 9.8,
+   "rms_db": -14.7
+  },
+  {
+   "start": 48.979,
+   "end": 49.108,
+   "dur": 0.13,
+   "midi": 57.24,
+   "note": "A#3",
+   "vib_std_c": 1.3,
+   "rms_db": -8.9
+  },
+  {
+   "start": 49.517,
+   "end": 49.657,
+   "dur": 0.14,
+   "midi": 56.87,
+   "note": "A3",
+   "vib_std_c": 2.5,
+   "rms_db": -11.0
+  },
+  {
+   "start": 49.867,
+   "end": 50.106,
+   "dur": 0.239,
+   "midi": 51.79,
+   "note": "E3",
+   "vib_std_c": 3.8,
+   "rms_db": -17.2
+  },
+  {
+   "start": 54.885,
+   "end": 55.145,
+   "dur": 0.259,
+   "midi": 52.52,
+   "note": "F3",
+   "vib_std_c": 11.0,
+   "rms_db": -16.3
+  },
+  {
+   "start": 57.759,
+   "end": 57.938,
+   "dur": 0.18,
+   "midi": 50.44,
+   "note": "D#3",
+   "vib_std_c": 6.0,
+   "rms_db": -15.7
+  },
+  {
+   "start": 58.347,
+   "end": 58.687,
+   "dur": 0.339,
+   "midi": 52.14,
+   "note": "F3",
+   "vib_std_c": 3.9,
+   "rms_db": -19.3
+  }
+ ],
+ "phrases": [
+  {
+   "start": 1.79,
+   "end": 5.45,
+   "dur": 3.66,
+   "n_notes": 2,
+   "last_held": "E3",
+   "longest_held": "A3"
+  },
+  {
+   "start": 5.94,
+   "end": 8.8,
+   "dur": 2.86,
+   "n_notes": 1,
+   "last_held": "A3",
+   "longest_held": "A3"
+  },
+  {
+   "start": 9.18,
+   "end": 11.08,
+   "dur": 1.91,
+   "n_notes": 2,
+   "last_held": "C#3",
+   "longest_held": "C#3"
+  },
+  {
+   "start": 11.77,
+   "end": 16.12,
+   "dur": 4.35,
+   "n_notes": 3,
+   "last_held": "C#3",
+   "longest_held": "G3"
+  },
+  {
+   "start": 16.47,
+   "end": 20.12,
+   "dur": 3.65,
+   "n_notes": 3,
+   "last_held": "C#3",
+   "longest_held": "G3"
+  },
+  {
+   "start": 20.68,
+   "end": 25.16,
+   "dur": 4.48,
+   "n_notes": 2,
+   "last_held": "G3",
+   "longest_held": "B3"
+  },
+  {
+   "start": 25.59,
+   "end": 30.22,
+   "dur": 4.63,
+   "n_notes": 3,
+   "last_held": "A3",
+   "longest_held": "G3"
+  },
+  {
+   "start": 30.59,
+   "end": 36.87,
+   "dur": 6.28,
+   "n_notes": 3,
+   "last_held": "B2",
+   "longest_held": "A#3"
+  },
+  {
+   "start": 38.36,
+   "end": 40.88,
+   "dur": 2.51,
+   "n_notes": 3,
+   "last_held": "G3",
+   "longest_held": "G3"
+  },
+  {
+   "start": 41.25,
+   "end": 43.15,
+   "dur": 1.91,
+   "n_notes": 1,
+   "last_held": "E3",
+   "longest_held": "E3"
+  },
+  {
+   "start": 43.52,
+   "end": 46.0,
+   "dur": 2.47,
+   "n_notes": 2,
+   "last_held": "G3",
+   "longest_held": "G3"
+  },
+  {
+   "start": 46.34,
+   "end": 48.38,
+   "dur": 2.04,
+   "n_notes": 0,
+   "last_held": null,
+   "longest_held": null
+  },
+  {
+   "start": 48.71,
+   "end": 51.11,
+   "dur": 2.4,
+   "n_notes": 3,
+   "last_held": "E3",
+   "longest_held": "E3"
+  },
+  {
+   "start": 51.52,
+   "end": 53.38,
+   "dur": 1.86,
+   "n_notes": 0,
+   "last_held": null,
+   "longest_held": null
+  },
+  {
+   "start": 53.73,
+   "end": 56.12,
+   "dur": 2.39,
+   "n_notes": 1,
+   "last_held": "F3",
+   "longest_held": "F3"
+  },
+  {
+   "start": 56.48,
+   "end": 59.47,
+   "dur": 2.99,
+   "n_notes": 2,
+   "last_held": "F3",
+   "longest_held": "F3"
+  }
+ ]
+}
