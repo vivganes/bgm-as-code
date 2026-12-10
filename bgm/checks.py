@@ -111,8 +111,14 @@ def plot_render(song, version):
     perf = Performance(song)
     ax[1].plot(perf.t, np.where(perf.prob > 0.5, perf.midi - perf.tuning_cents(perf.t) / 100, np.nan), color="k", lw=1,
                label="vocal (tuning-corrected)")
+    from .render import load_version  # local import: render imports this module
+
+    spec = load_version(song, version).INSTRUMENTS
+    unpitched = {k for k, v in spec.items() if v.get("drum") or v.get("kind") == "drops"}  # kit pieces, drops
     colors = {}
     for e in csv.DictReader(open(song.arrangement_dir(version) / "events.csv")):
+        if e["instrument"] in unpitched:
+            continue
         c = colors.setdefault(e["instrument"], f"C{len(colors) + 1}")
         s, d = float(e["start_s"]), float(e["dur_s"])
         ax[1].hlines(int(e["midi_note"]), s, s + d, color=c, lw=3, alpha=0.55)

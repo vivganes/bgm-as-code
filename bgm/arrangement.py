@@ -91,7 +91,8 @@ def bend_value(cents, bend_range_semitones=2):
 def build_instrument(name, spec, events, tuning_cents, total):
     """pretty_midi Instrument for one layer: notes (same-pitch overlaps trimmed), pan, volume, expression (CC11)
     keyframes, and pitch bends = tuning curve + optional per-instrument extra bend (e.g. meend)."""
-    ins = pm.Instrument(spec["program"], name=name)
+    drum = spec.get("drum", False)  # General MIDI percussion (channel 10): note = kit piece, no pitch bend
+    ins = pm.Instrument(spec["program"], is_drum=drum, name=name)
     evs = sorted([e for e in events if e["inst"] == name], key=lambda e: (e["note"], e["start"]))
     for k, e in enumerate(evs):
         end = e["start"] + e["dur"]
@@ -108,7 +109,7 @@ def build_instrument(name, spec, events, tuning_cents, total):
         ins.control_changes.append(pm.ControlChange(11, 110, 0.0))
     extra = spec.get("bend_extra")
     last = None
-    for t in np.arange(0, total, spec.get("bend_step", 0.1)):
+    for t in np.arange(0, total if not drum else 0, spec.get("bend_step", 0.1)):
         b = bend_value(tuning_cents(t) + (extra(t) if extra else 0))
         if b != last:
             ins.pitch_bends.append(pm.PitchBend(b, float(t)))

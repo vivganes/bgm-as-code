@@ -33,5 +33,5 @@ def arrange(a, perf, song):
         if k + 1 in P and P[k + 1]["start"] - P[k]["end"] > 1.0:  # a real rest
             mid = (P[k]["end"] + P[k + 1]["start"]) / 2
             expr += [(mid, 50)]
-    expr += [(a.vox_len + 1.0, 72)  # the strings may come forward only once the voice is done, (total - 0.3, 0)]
+    expr += [(a.vox_len + 1.0, 72), (total - 0.3, 0)]  # the strings may come forward only once the voice is done
     INSTRUMENTS["pad"]["expression"] = sorted(expr)

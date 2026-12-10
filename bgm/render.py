@@ -12,7 +12,9 @@ Instrument spec keys (INSTRUMENTS in songs/<slug>/versions/vN.py), in mix order:
     eq          [(freq, gain_db, q), ...] peaking EQs
     target      loudness relative to the vocal, in LU (the stem is normalized to it)
     send        reverb send (linear)
+    drum        True: General MIDI percussion kit (note = kit piece); no tuning bends, not clash-checked
     tanpura only: sa_note, string_pan {note: -1..1}, jawari, fade_in, fade_out
+    drops only: kind="drops" (bgm.drops water-drop synthesis; note = pitch the drop chirps up to), spread
 """
 import importlib.util
 import subprocess
@@ -22,7 +24,7 @@ import pretty_midi as pm
 import pyloudnorm as pyln
 import soundfile as sf
 
-from . import checks, media, tanpura
+from . import checks, drops, media, tanpura
 from .analysis import Performance
 from .arrangement import Arrangement, build_instrument
 from .config import SR, fluidsynth_exe, soundfont
@@ -89,6 +91,8 @@ def render(song, version, video=True):
             raw[name] = tanpura.render(a.of(name), perf.tuning_cents, N, rng, sa_note=spec["sa_note"],
                                        string_pan=spec.get("string_pan"), jawari=spec.get("jawari", 2.5),
                                        fade_in=spec.get("fade_in", 1.2), fade_out=spec.get("fade_out", 3.0))
+        elif spec.get("kind") == "drops":
+            raw[name] = drops.render(a.of(name), perf.tuning_cents, N, rng, spread=spec.get("spread", 0.7))
 
     # 3. vocal: the original, only an optional high-pass
     vin, vsr = sf.read(song.work_audio, always_2d=True)
@@ -146,5 +150,5 @@ def render(song, version, video=True):
         media.video_with_mix(song.source, out / f"{pfx}_mix.wav", out / f"{pfx}_with_video.mp4", total, vcfg)
         files.append(out / f"{pfx}_with_video.mp4")
 
-    pitched = [k for k, s in INSTR.items() if s.get("kind", "soundfont") == "soundfont"]
+    pitched = [k for k, s in INSTR.items() if s.get("kind", "soundfont") == "soundfont" and not s.get("drum")]
     checks.report(meter, mix, backing, stems["vocal"], vox_dry, vox_len, g, perf, a.events, pitched, files)
