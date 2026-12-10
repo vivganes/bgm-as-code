@@ -15,7 +15,7 @@ Everything runs locally: Python + FFmpeg + FluidSynth + a free General MIDI soun
    starts and landing times** (when the voice settles on its final note), so the backing stretches with
    the singing. All randomness is seeded, so renders are reproducible.
 3. **Render**: instruments via FluidSynth, with pitch bends that follow the tuning curve; a synthesized
-   tanpura; shared synthetic reverb; per-layer loudness targets relative to the vocal; master to −16 LUFS
+   tanpura; shared synthetic reverb on the backing (the vocal stays exactly as recorded); per-layer loudness targets relative to the vocal; master to −16 LUFS
    with true-peak headroom; stems that sum to the mix; optionally the mix back on the original video with a
    title-card ending.
 4. **Check**: the **voice-first rule** (the vocal must lead the whole backing by at least 13 LU overall and by

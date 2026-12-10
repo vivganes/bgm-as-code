@@ -16,11 +16,20 @@ and never competes with it, including at the arrangement's emotional climax.
 - **Strings/pads**: keep swells gentle, about +2 to 3 dB at most while the voice sings (a +6.5 dB climax swell
   was "too loud"). Hold them down where the voice is low or soft. They may come forward only in rests and after the
   voice ends. Keep a 1–4 kHz presence dip on them, e.g. `eq=[(1200, -2, 0.9), (2800, -4, 0.8)]`.
-- Make room **in the backing**: arrangement, gain, EQ, register, sparser parts. Do not get there by
-  compressing, boosting or otherwise processing the vocal (only the existing optional high-pass).
+- Make room **in the backing**: arrangement, gain, EQ, register, sparser parts. Never get there by
+  processing the vocal (see rule 2).
 - When a new version changes levels, compare the per-phrase margins with the previous version and report them.
 
-## 2. Video: fade in from black, fade out to black (default, not a hard rule)
+## 2. The voice stays exactly as recorded
+The singer does not want listeners to think the voice was edited to sound better. In the mix the vocal is the
+original recording, unchanged apart from one overall volume change (the master gain to −16 LUFS).
+- **No reverb or echo on the voice**: `vocal_send = 0`. Reverb on the backing is fine.
+- **No filtering**: `vocal_highpass_hz = 0`. No EQ, compression, de-noising, limiting or pitch/time changes.
+- **Keep the recorded channels**: a stereo phone recording stays stereo (`bgm/render.py` no longer folds it to mono).
+- These are the defaults in `bgm/render.py` and `bgm/templates/song.toml`. Mention any change that touches the
+  vocal, even volume. (Learned on vinmeen-vidhayil v1, where a 0.11 reverb send and the mono fold were audible.)
+
+## 3. Video: fade in from black, fade out to black (default, not a hard rule)
 - The picture fades in from black at the start and is fully visible about 0.3 s before the voice enters.
   `fade_in_dur` sets the length: by default 0.3–1.2 s, taken from the first phrase start.
 - The picture fades to black just as the voice ends (`fade_start`, default: vocal end − 0.4 s), then an

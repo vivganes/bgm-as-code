@@ -94,12 +94,14 @@ def render(song, version, video=True):
         elif spec.get("kind") == "drops":
             raw[name] = drops.render(a.of(name), perf.tuning_cents, N, rng, spread=spec.get("spread", 0.7))
 
-    # 3. vocal: the original, only an optional high-pass
+    # 3. vocal: the original channels, untouched by default (CLAUDE.md rule 2); optional high-pass / reverb send exist
+    #    only for older songs that set them
     vin, vsr = sf.read(song.work_audio, always_2d=True)
     assert vsr == SR
-    vox_dry = vin.mean(1)
-    vox = highpass(vox_dry, song.get("vocal_highpass_hz", 75)) if song.get("vocal_highpass_hz", 75) else vox_dry
-    vox2 = fit_len(np.stack([vox, vox], 1), N)
+    vox_dry = vin.mean(1)  # mono copy: only for measurements (sync check), never for the mix
+    vox_orig = vin[:, :2] if vin.shape[1] >= 2 else np.repeat(vin, 2, 1)  # the channels as recorded (phone stereo stays stereo)
+    hp = song.get("vocal_highpass_hz", 0)
+    vox2 = fit_len(highpass(vox_orig, hp) if hp else vox_orig, N)
 
     # 4. levels relative to the vocal, shared reverb, master gain (no limiter)
     meter = pyln.Meter(SR)
@@ -115,7 +117,8 @@ def render(song, version, video=True):
         x = x * 10 ** ((L_vox + spec["target"] - Lx) / 20)
         stems[name] = x + rev(x, spec["send"])
         print(f"  {name:8s} loudness {Lx:6.1f} LUFS raw -> target {L_vox + spec['target']:6.1f}")
-    stems["vocal"] = vox2 + rev(vox2, song.get("vocal_send", 0.11))
+    send = song.get("vocal_send", 0)
+    stems["vocal"] = vox2 + rev(vox2, send) if send else vox2.copy()  # vocal_send = 0: no reverb on the voice
 
     master = song.get("master", {})
     mix = sum(stems.values())
@@ -136,7 +139,7 @@ def render(song, version, video=True):
     w(out / f"{pfx}_backing.wav", backing)
     for k, v in stems.items():
         w(stems_dir / f"{k}.wav", v)
-    w(stems_dir / "vocal_dry_original.wav", fit_len(vox_dry, N) * 1.0)
+    w(stems_dir / "vocal_dry_original.wav", fit_len(vox_orig, N) * 1.0)
     media.mp3(out / f"{pfx}_mix.wav", out / f"{pfx}_mix.mp3")
     files = [out / f"{pfx}_mix.wav", out / f"{pfx}_mix.mp3", out / f"{pfx}_backing.wav"]
 

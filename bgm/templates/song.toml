@@ -6,8 +6,8 @@ current_version = "v1"
 seed = 20261210              # fixed seed: human timing/velocity variation is reproducible
 tail_s = 5.0                 # instrumental tail after the voice ends
 # total_s = 64.5             # optional: exact output length instead of vocal length + tail_s
-vocal_highpass_hz = 75       # only "cleanup" applied to the vocal (0 = none)
-vocal_send = 0.11            # vocal reverb send
+vocal_highpass_hz = 0        # keep 0: the voice stays exactly as recorded (CLAUDE.md rule 2)
+vocal_send = 0               # keep 0: no reverb on the voice (CLAUDE.md rule 2)
 output_prefix = "prototype"
 
 [master]
