@@ -96,7 +96,7 @@ All times are seconds on the original recording's timeline (t = 0 is the start o
 - [GeneralUser GS](https://github.com/mrbumpy409/GeneralUser-GS) by S. Christian Collins: free for any
   music production. It is downloaded by `setup`, not redistributed here.
 - [FluidSynth](https://github.com/FluidSynth/fluidsynth) (LGPL-2.1), downloaded by `setup` on Windows.
-- The tanpura and the reverb are synthesized in code: no samples.
+- The tanpura, the water-drop plops (`bgm/drops.py`) and the reverb are synthesized in code: no samples.
 
 ## Limitations
 - General MIDI instruments set the quality ceiling. A better SoundFont can be swapped in per instrument
