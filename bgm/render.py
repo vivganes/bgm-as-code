@@ -51,14 +51,14 @@ def render_fluidsynth(ins, total, build_dir, name, sf2):
     return y
 
 
-def render(song, version, video=True):
+def render(song, version):
     mod = load_version(song, version)
     INSTR = mod.INSTRUMENTS
     arr_dir, out = song.arrangement_dir(version), song.output_dir(version)
     build, stems_dir = arr_dir / "build", out / "stems"
     for d in (build, stems_dir):
         d.mkdir(parents=True, exist_ok=True)
-    pfx = f"{song.get('output_prefix', 'prototype')}_{version}"
+    pfx = f"{song.get('output_prefix', song.slug)}_{version}"
 
     perf = Performance(song)
     perf.describe()
@@ -143,15 +143,29 @@ def render(song, version, video=True):
     media.mp3(out / f"{pfx}_mix.wav", out / f"{pfx}_mix.mp3")
     files = [out / f"{pfx}_mix.wav", out / f"{pfx}_mix.mp3", out / f"{pfx}_backing.wav"]
 
-    # 6. video (if the source has a picture)
-    vcfg = song.get("video", {})
-    if video and vcfg.get("enabled", True) and "video" in media.probe(song.source)[1]:
-        # default: fade in from black, finished ~0.3 s before the voice enters (0.3-1.2 s long);
-        # fade to black just before the voice ends
-        fade_in = round(min(1.2, max(0.3, perf.P[min(perf.P)]["start"] - 0.3)), 2)
-        vcfg = {"video_end": vox_len, "fade_start": round(vox_len - 0.4, 2), "fade_dur": 0.9, "fade_in_dur": fade_in, **vcfg}
-        media.video_with_mix(song.source, out / f"{pfx}_mix.wav", out / f"{pfx}_with_video.mp4", total, vcfg)
-        files.append(out / f"{pfx}_with_video.mp4")
-
     pitched = [k for k, s in INSTR.items() if s.get("kind", "soundfont") == "soundfont" and not s.get("drum")]
     checks.report(meter, mix, backing, stems["vocal"], vox_dry, vox_len, g, perf, a.events, pitched, files)
+    print("\nAUDIO ONLY: no video rendered. Get the singer's approval of the mp3, then run: "
+          f"python -m bgm video {song.slug} {version}")
+
+
+def render_video(song, version):
+    """Build the video from the already rendered (and approved) mix wav. Run only after the singer approves the mp3."""
+    out = song.output_dir(version)
+    pfx = f"{song.get('output_prefix', song.slug)}_{version}"
+    mix_wav = out / f"{pfx}_mix.wav"
+    if not mix_wav.exists():
+        raise SystemExit(f"{mix_wav} not found: render the audio first (python -m bgm render {song.slug} {version})")
+    vcfg = song.get("video", {})
+    if not (vcfg.get("enabled", True) and "video" in media.probe(song.source)[1]):
+        raise SystemExit("this song has no video (source has no picture, or [video] enabled = false)")
+    perf = Performance(song)
+    vox_len = perf.vox_len
+    total = song.get("total_s", round(vox_len + song.get("tail_s", 5.0), 2))
+    # default: fade in from black, finished ~0.3 s before the voice enters (0.3-1.2 s long);
+    # fade to black just before the voice ends
+    fade_in = round(min(1.2, max(0.3, perf.P[min(perf.P)]["start"] - 0.3)), 2)
+    vcfg = {"video_end": vox_len, "fade_start": round(vox_len - 0.4, 2), "fade_dur": 0.9, "fade_in_dur": fade_in, **vcfg}
+    dst = out / f"{pfx}_with_video.mp4"
+    media.video_with_mix(song.source, mix_wav, dst, total, vcfg)
+    print("video:", dst)

@@ -29,7 +29,11 @@ original recording, unchanged apart from one overall volume change (the master g
 - These are the defaults in `bgm/render.py` and `bgm/templates/song.toml`. Mention any change that touches the
   vocal, even volume. (Learned on vinmeen-vidhayil v1, where a 0.11 reverb send and the mono fold were audible.)
 
-## 3. Video: fade in from black, fade out to black (default, not a hard rule)
+## 3. No video until the singer approves the audio
+`python -m bgm render` makes audio only (wav + mp3). Never run `python -m bgm video <song> [version]` until the
+singer has listened to the mp3 and approved it. If they ask for changes, make a new version and render audio again.
+
+## 4. Video: fade in from black, fade out to black (default, not a hard rule)
 - The picture fades in from black at the start and is fully visible about 0.3 s before the voice enters.
   `fade_in_dur` sets the length: by default 0.3–1.2 s, taken from the first phrase start.
 - The picture fades to black just as the voice ends (`fade_start`, default: vocal end − 0.4 s), then an

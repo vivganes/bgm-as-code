@@ -71,7 +71,8 @@ italic found by fontconfig elsewhere. Set `font` in `song.toml` `[video]` to cho
 python -m bgm new my-song path/to/recording.mp4   # copies it, extracts audio, analyzes, picks the best-fit tonic
 # read songs/my-song/analysis/phrases.txt + pitch.png, check the tonic (python -m bgm analyze my-song --tonic E)
 # edit songs/my-song/versions/v1.py   (starts as a generic tanpura + strings draft)
-python -m bgm render my-song v1                    # writes songs/my-song/output/v1/
+python -m bgm render my-song v1                    # audio only: writes songs/my-song/output/v1/ (no video)
+python -m bgm video my-song v1                     # only after the singer approves the mp3
 python -m bgm inspect my-song v1                   # levels-over-time + notes-vs-voice plot
 ```
 For each round of feedback, copy `versions/v1.py` to `v2.py`, edit it, and set `current_version` in

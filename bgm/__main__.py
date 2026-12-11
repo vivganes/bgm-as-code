@@ -4,7 +4,8 @@
                                                      on Linux/macOS, report missing system packages
     python -m bgm new <slug> <recording> [--tonic A] copy a recording into songs/<slug>/, analyze it, write a starter v1
     python -m bgm analyze <song> [--tonic A]         (re)run pitch / phrase / tonic analysis
-    python -m bgm render <song> [version] [--no-video]
+    python -m bgm render <song> [version]            audio only (wav + mp3); NO video until the singer approves the mp3
+    python -m bgm video <song> [version]             build the video from the approved mix (run only after approval)
     python -m bgm inspect <song> [version]           level-over-time + notes-vs-voice plot of a render
 """
 import argparse
@@ -103,7 +104,14 @@ def cmd_render(args):
     from .render import render
 
     song = Song(args.song)
-    render(song, args.version or song.current_version, video=not args.no_video)
+    render(song, args.version or song.current_version)
+
+
+def cmd_video(args):
+    from .render import render_video
+
+    song = Song(args.song)
+    render_video(song, args.version or song.current_version)
 
 
 def cmd_inspect(args):
@@ -129,8 +137,11 @@ def main():
     p = sub.add_parser("render")
     p.add_argument("song")
     p.add_argument("version", nargs="?")
-    p.add_argument("--no-video", action="store_true")
     p.set_defaults(fn=cmd_render)
+    p = sub.add_parser("video")
+    p.add_argument("song")
+    p.add_argument("version", nargs="?")
+    p.set_defaults(fn=cmd_video)
     p = sub.add_parser("inspect")
     p.add_argument("song")
     p.add_argument("version", nargs="?")
